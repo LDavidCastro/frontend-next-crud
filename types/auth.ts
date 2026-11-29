@@ -1,6 +1,6 @@
 export interface User {
   email: string;
-  name?: string;
+  nombre?: string;
 }
 
 export interface LoginCredentials {
@@ -9,7 +9,7 @@ export interface LoginCredentials {
 }
 
 export interface RegisterData {
-  name: string;
+  nombre: string;
   email: string;
   password: string;
 }

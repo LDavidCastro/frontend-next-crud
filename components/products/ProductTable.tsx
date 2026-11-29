@@ -41,16 +41,16 @@ export function ProductTable({ products, onEdit, onDelete }: ProductTableProps) 
                   className="transition hover:bg-zinc-50 dark:hover:bg-zinc-900/50"
                 >
                   <td className="px-6 py-4 font-medium text-zinc-900 dark:text-zinc-100">
-                    {product.code}
+                    {product.codigo}
                   </td>
                   <td className="px-6 py-4 text-zinc-800 dark:text-zinc-200">
-                    {product.name}
+                    {product.nombre}
                   </td>
                   <td className="px-6 py-4 text-zinc-600 dark:text-zinc-400">
-                    {product.description || "—"}
+                    {product.descripcion || "—"}
                   </td>
                   <td className="px-6 py-4 text-zinc-800 dark:text-zinc-200">
-                    ${Number(product.price).toFixed(2)}
+                    ${Number(product.precio).toFixed(2)}
                   </td>
                   <td className="px-6 py-4 text-zinc-800 dark:text-zinc-200">
                     {product.stock}
@@ -60,7 +60,7 @@ export function ProductTable({ products, onEdit, onDelete }: ProductTableProps) 
                       <button
                         onClick={() => onEdit(product)}
                         className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-zinc-700 transition hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800"
-                        aria-label={`Editar ${product.name}`}
+                        aria-label={`Editar ${product.nombre}`}
                       >
                         <Pencil className="h-3.5 w-3.5" />
                         Editar
@@ -68,7 +68,7 @@ export function ProductTable({ products, onEdit, onDelete }: ProductTableProps) 
                       <button
                         onClick={() => onDelete(product.id)}
                         className="inline-flex items-center gap-1 rounded-lg px-3 py-1.5 text-xs font-medium text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950"
-                        aria-label={`Eliminar ${product.name}`}
+                        aria-label={`Eliminar ${product.nombre}`}
                       >
                         <Trash2 className="h-3.5 w-3.5" />
                         Eliminar

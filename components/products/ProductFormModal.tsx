@@ -12,10 +12,10 @@ interface ProductFormModalProps {
 }
 
 const emptyForm: ProductInput = {
-  code: "",
-  name: "",
-  description: "",
-  price: 0,
+  codigo: "",
+  nombre: "",
+  descripcion: "",
+  precio: 0,
   stock: 0,
 };
 
@@ -32,10 +32,10 @@ export function ProductFormModal({
       setForm(
         initialData
           ? {
-              code: initialData.code,
-              name: initialData.name,
-              description: initialData.description ?? "",
-              price: initialData.price,
+              codigo: initialData.codigo,
+              nombre: initialData.nombre,
+              descripcion: initialData.descripcion ?? "",
+              precio: initialData.precio,
               stock: initialData.stock,
             }
           : emptyForm
@@ -52,7 +52,7 @@ export function ProductFormModal({
     setForm((prev) => ({
       ...prev,
       [name]:
-        name === "price" || name === "stock" ? parseFloat(value) || 0 : value,
+        name === "precio" || name === "stock" ? parseFloat(value) || 0 : value,
     }));
   };
 
@@ -83,17 +83,17 @@ export function ProductFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label
-                htmlFor="code"
+                htmlFor="codigo"
                 className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               >
                 Código
               </label>
               <input
-                id="code"
-                name="code"
+                id="codigo"
+                name="codigo"
                 type="text"
                 required
-                value={form.code}
+                value={form.codigo}
                 onChange={handleChange}
                 className="rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               />
@@ -101,17 +101,17 @@ export function ProductFormModal({
 
             <div className="flex flex-col gap-1.5">
               <label
-                htmlFor="name"
+                htmlFor="nombre"
                 className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               >
                 Nombre
               </label>
               <input
-                id="name"
-                name="name"
+                id="nombre"
+                name="nombre"
                 type="text"
                 required
-                value={form.name}
+                value={form.nombre}
                 onChange={handleChange}
                 className="rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               />
@@ -120,16 +120,16 @@ export function ProductFormModal({
 
           <div className="flex flex-col gap-1.5">
             <label
-              htmlFor="description"
+              htmlFor="descripcion"
               className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
             >
               Descripción
             </label>
             <textarea
-              id="description"
-              name="description"
+              id="descripcion"
+              name="descripcion"
               rows={3}
-              value={form.description}
+              value={form.descripcion}
               onChange={handleChange}
               className="rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             />
@@ -138,19 +138,19 @@ export function ProductFormModal({
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="flex flex-col gap-1.5">
               <label
-                htmlFor="price"
+                htmlFor="precio"
                 className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
               >
                 Precio
               </label>
               <input
-                id="price"
-                name="price"
+                id="precio"
+                name="precio"
                 type="number"
                 min={0}
                 step={0.01}
                 required
-                value={form.price}
+                value={form.precio}
                 onChange={handleChange}
                 className="rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
               />

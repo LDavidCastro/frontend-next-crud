@@ -6,7 +6,7 @@ import { useAuth } from "@/contexts/AuthContext";
 
 export default function RegisterForm() {
   const { register, error, clearError } = useAuth();
-  const [name, setName] = useState("");
+  const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -16,7 +16,7 @@ export default function RegisterForm() {
     clearError();
     setIsSubmitting(true);
     try {
-      await register({ name, email, password });
+      await register({ nombre, email, password });
     } finally {
       setIsSubmitting(false);
     }
@@ -31,17 +31,18 @@ export default function RegisterForm() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         <div className="flex flex-col gap-1.5">
           <label
-            htmlFor="name"
+            htmlFor="nombre"
             className="text-sm font-medium text-zinc-700 dark:text-zinc-300"
           >
             Nombre
           </label>
           <input
-            id="name"
+            id="nombre"
+            name="nombre"
             type="text"
             required
-            value={name}
-            onChange={(e) => setName(e.target.value)}
+            value={nombre}
+            onChange={(e) => setNombre(e.target.value)}
             className="rounded-lg border border-zinc-200 bg-white px-4 py-2.5 text-zinc-900 outline-none transition focus:border-zinc-400 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100"
             placeholder="Juan Pérez"
           />
@@ -56,6 +57,7 @@ export default function RegisterForm() {
           </label>
           <input
             id="email"
+            name="email"
             type="email"
             required
             value={email}
@@ -74,6 +76,7 @@ export default function RegisterForm() {
           </label>
           <input
             id="password"
+            name="password"
             type="password"
             required
             minLength={6}

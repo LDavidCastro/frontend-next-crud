@@ -16,8 +16,8 @@ La variable debe comenzar con `NEXT_PUBLIC_` para estar disponible en el navegad
 
 ## Flujo de autenticación
 
-1. **Registro** (`/register`): el usuario completa nombre, correo y contraseña. Se envía `POST /auth/register`.
-2. **Inicio de sesión** (`/login`): se envía `POST /auth/login`. Si el backend responde con `{ access_token, user? }`, el token se guarda en `localStorage` bajo la clave `token` y los datos del usuario bajo `user`.
+1. **Registro** (`/register`): el usuario completa nombre, correo y contraseña. Se envía `POST /auth/register` con el payload `{ nombre, email, password }`.
+2. **Inicio de sesión** (`/login`): se envía `POST /auth/login` con `{ email, password }`. Si el backend responde con `{ access_token, user? }`, el token se guarda en `localStorage` bajo la clave `token` y los datos del usuario bajo `user`.
 3. **Rutas protegidas** (`AuthGuard`): verifica que exista un usuario en el contexto de autenticación; si no, redirige a `/login`.
 4. **Cierre de sesión**: elimina `token` y `user` de `localStorage`, limpia el estado y redirige a `/login`.
 5. **Cliente API** (`lib/api.ts`): Axios intercepta cada petición y adjunta automáticamente `Authorization: Bearer <token>` desde `localStorage`.
@@ -52,20 +52,20 @@ Endpoints esperados (configurados en `lib/config.ts`):
 
 | Acción   | Método | Endpoint              |
 | -------- | ------ | --------------------- |
-| Listar   | GET    | `/products`           |
-| Crear    | POST   | `/products`           |
-| Editar   | PATCH  | `/products/:id`       |
-| Eliminar | DELETE | `/products/:id`       |
+| Listar   | GET    | `/productos`          |
+| Crear    | POST   | `/productos`          |
+| Editar   | PATCH  | `/productos/:id`      |
+| Eliminar | DELETE | `/productos/:id`      |
 
 ### Modelo de producto
 
 ```ts
 interface Product {
   id: string;
-  code: string;
-  name: string;
-  description?: string;
-  price: number;
+  codigo: string;
+  nombre: string;
+  descripcion?: string;
+  precio: number;
   stock: number;
 }
 ```

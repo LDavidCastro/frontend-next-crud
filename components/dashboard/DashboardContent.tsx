@@ -10,6 +10,14 @@ import { ProductTable } from "@/components/products/ProductTable";
 import { ProductFormModal } from "@/components/products/ProductFormModal";
 import { ConfirmDialog } from "@/components/products/ConfirmDialog";
 
+const emptyProductInput: ProductInput = {
+  codigo: "",
+  nombre: "",
+  descripcion: "",
+  precio: 0,
+  stock: 0,
+};
+
 export default function DashboardContent() {
   const { user, logout } = useAuth();
   const [products, setProducts] = useState<Product[]>([]);
@@ -81,7 +89,7 @@ export default function DashboardContent() {
     }
   };
 
-  const userDisplay = user?.name ?? user?.email ?? "Usuario";
+  const userDisplay = user?.nombre ?? user?.email ?? "Usuario";
 
   return (
     <div className="flex min-h-screen flex-col">
